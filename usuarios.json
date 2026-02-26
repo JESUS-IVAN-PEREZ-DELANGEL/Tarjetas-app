@@ -1,0 +1,20 @@
+{
+    "admin": {
+        "nombre": "Administrador",
+        "codigo": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+        "perfil": "administrador",
+        "fecha_creacion": "2026-02-17 22:40:51"
+    },
+    "capitan": {
+        "nombre": "Capitán",
+        "codigo": "daa4e44c2d0e416002d568ff675cdb18b5819229a8c0e9ded64b7fcbb9ee0551",
+        "perfil": "capitan",
+        "fecha_creacion": "2026-02-17 22:40:51"
+    },
+    "cajera": {
+        "nombre": "Cajera",
+        "codigo": "c3602ea604c57b5a04d573aeeda86a2c41e2665e031105738248c6dd404be1c0",
+        "perfil": "cajera",
+        "fecha_creacion": "2026-02-17 22:40:51"
+    }
+}

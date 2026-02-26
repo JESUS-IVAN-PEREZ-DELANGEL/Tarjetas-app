@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Sistema de Tarjetas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>🎁 Sistema de Tarjetas</h1>
+                <p>Iniciar Sesión</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="usuario">👤 Usuario:</label>
+                    <input type="text" id="usuario" name="usuario" required placeholder="admin">
+                </div>
+                
+                <div class="form-group">
+                    <label for="codigo">🔑 Código:</label>
+                    <input type="password" id="codigo" name="codigo" required placeholder="••••••••">
+                </div>
+                
+                <button type="submit" class="btn-login">Ingresar</button>
+            </form>
+            
+            <div id="mensaje" class="mensaje"></div>
+            
+            <div class="login-footer">
+                <p class="credenciales-titulo">📋 Credenciales de prueba:</p>
+                <ul class="credenciales">
+                    <li><strong>Admin:</strong> admin / admin123</li>
+                    <li><strong>Capitán:</strong> capitan / capitan123</li>
+                    <li><strong>Cajera:</strong> cajera / cajera123</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const usuario_id = document.getElementById('usuario').value;
+            const codigo = document.getElementById('codigo').value;
+            const mensaje = document.getElementById('mensaje');
+            
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        usuario_id: usuario_id,
+                        codigo: codigo
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    mensaje.className = 'mensaje exito';
+                    mensaje.textContent = '✅ ' + data.mensaje;
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 1000);
+                } else {
+                    mensaje.className = 'mensaje error';
+                    mensaje.textContent = '❌ ' + data.mensaje;
+                }
+            } catch (error) {
+                mensaje.className = 'mensaje error';
+                mensaje.textContent = '❌ Error en la conexión';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+    "6F9ED07B": {
+        "folio": "6F9ED07B",
+        "titular": "Jesus ivan perez del angel",
+        "saldo": 2000.0,
+        "saldo_original": 2000.0,
+        "fecha_creacion": "2026-02-17 22:48:08",
+        "historial": [
+            {
+                "tipo": "creacion",
+                "monto": 2000.0,
+                "saldo_tras_operacion": 2000.0,
+                "fecha": "2026-02-17 22:48:08",
+                "descripcion": "Tarjeta creada"
+            }
+        ]
+    }
+}

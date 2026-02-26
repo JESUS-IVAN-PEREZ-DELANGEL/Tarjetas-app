@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Tarjetas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h1>🎁 Sistema de Tarjetas de Regalo</h1>
+            </div>
+            <div class="navbar-user">
+                <span id="usuario-info"></span>
+                <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </nav>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-menu">
+                <button class="menu-item active" onclick="mostrarTab('tarjetas')">📋 Tarjetas</button>
+                <button class="menu-item" onclick="mostrarTab('crear')">🆕 Crear Tarjeta</button>
+                <button class="menu-item" onclick="mostrarTab('consultar')">💳 Consultar</button>
+                <button class="menu-item" onclick="mostrarTab('recargar')">🔄 Recargar</button>
+                <button id="btn-descontar" class="menu-item" style="display:none;" onclick="mostrarTab('descontar')">💰 Descontar</button>
+                <button id="btn-admin" class="menu-item" style="display:none;" onclick="mostrarTab('admin')">⚙️ Administración</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Tab: Tarjetas -->
+            <div id="tarjetas" class="tab-content active">
+                <h2>📋 Tarjetas Registradas</h2>
+                <div id="lista-tarjetas" class="tabla-container">
+                    <p class="loading">Cargando tarjetas...</p>
+                </div>
+            </div>
+
+            <!-- Tab: Crear Tarjeta -->
+            <div id="crear" class="tab-content">
+                <h2>🆕 Crear Nueva Tarjeta</h2>
+                <form class="form-container" onsubmit="crearTarjeta(event)">
+                    <div class="form-group">
+                        <label for="monto-crear">Monto Inicial ($):</label>
+                        <input type="number" id="monto-crear" step="0.01" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="titular">Titular (Opcional):</label>
+                        <input type="text" id="titular" placeholder="Nombre del titular">
+                    </div>
+                    <button type="submit" class="btn-primary">Crear Tarjeta</button>
+                </form>
+                <div id="mensaje-crear" class="mensaje"></div>
+            </div>
+
+            <!-- Tab: Consultar -->
+            <div id="consultar" class="tab-content">
+                <h2>💳 Consultar Saldo</h2>
+                <form class="form-container" onsubmit="consultarTarjeta(event)">
+                    <div class="form-group">
+                        <label for="folio-consulta">Folio:</label>
+                        <input type="text" id="folio-consulta" placeholder="Ej: ABC123DE" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Consultar</button>
+                </form>
+                <div id="resultado-consulta" class="resultado-container"></div>
+            </div>
+
+            <!-- Tab: Recargar -->
+            <div id="recargar" class="tab-content">
+                <h2>🔄 Recargar Saldo</h2>
+                <form class="form-container" onsubmit="recargarTarjeta(event)">
+                    <div class="form-group">
+                        <label for="folio-recarga">Folio:</label>
+                        <input type="text" id="folio-recarga" placeholder="Ej: ABC123DE" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="monto-recarga">Monto a Recargar ($):</label>
+                        <input type="number" id="monto-recarga" step="0.01" min="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="desc-recarga">Descripción (Opcional):</label>
+                        <input type="text" id="desc-recarga" placeholder="Recarga">
+                    </div>
+                    <button type="submit" class="btn-primary">Recargar</button>
+                </form>
+                <div id="mensaje-recarga" class="mensaje"></div>
+            </div>
+
+            <!-- Tab: Descontar (Solo Capitán y Admin) -->
+            <div id="descontar" class="tab-content">
+                <h2>💰 Descontar Saldo</h2>
+                <form class="form-container" onsubmit="descontarTarjeta(event)">
+                    <div class="form-group">
+                        <label for="folio-descuento">Folio:</label>
+                        <input type="text" id="folio-descuento" placeholder="Ej: ABC123DE" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="monto-descuento">Monto a Descontar ($):</label>
+                        <input type="number" id="monto-descuento" step="0.01" min="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="desc-descuento">Descripción (Opcional):</label>
+                        <input type="text" id="desc-descuento" placeholder="Compra">
+                    </div>
+                    <button type="submit" class="btn-danger">Descontar</button>
+                </form>
+                <div id="mensaje-descuento" class="mensaje"></div>
+            </div>
+
+            <!-- Tab: Administración (Solo Admin) -->
+            <div id="admin" class="tab-content">
+                <h2>⚙️ Administración</h2>
+                
+                <div class="admin-section">
+                    <h3>👥 Crear Usuario</h3>
+                    <form class="form-container" onsubmit="crearUsuario(event)">
+                        <div class="form-group">
+                            <label for="user-id">ID de Usuario:</label>
+                            <input type="text" id="user-id" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-nombre">Nombre Completo:</label>
+                            <input type="text" id="user-nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-codigo">Código/Contraseña:</label>
+                            <input type="password" id="user-codigo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-perfil">Perfil:</label>
+                            <select id="user-perfil" required>
+                                <option value="administrador">Administrador</option>
+                                <option value="capitan">Capitán</option>
+                                <option value="cajera">Cajera</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Crear Usuario</button>
+                    </form>
+                    <div id="mensaje-usuario" class="mensaje"></div>
+                </div>
+
+                <div class="admin-section">
+                    <h3>📋 Usuarios Registrados</h3>
+                    <button class="btn-primary" onclick="listarUsuarios()">Cargar Usuarios</button>
+                    <div id="lista-usuarios" class="tabla-container"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
